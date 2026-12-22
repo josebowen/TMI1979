@@ -193,12 +193,40 @@ button{font-family:inherit;cursor:pointer}
 #endcard h3,#aboutcard h3{font-size:15px;margin:14px 0 2px;color:var(--amber);letter-spacing:.04em}
 .rate{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 #aboutcard{max-height:92vh;overflow:auto;max-width:720px}#aboutcard a,#endcard a{color:var(--amber)}
+
+/* large screens: use the whole width, and no small print */
+.fu{border:1px solid #55625c;border-radius:12px;padding:14px 18px;margin:16px 0}.fu ol{margin:6px 0 0;padding-left:1.3em}.fu li{margin:0 0 10px}#endcard .fu h3{margin:0 0 4px}
+@media (min-width:1101px){
+ #app{max-width:none;padding:10px 18px 14px;gap:9px}
+ .top{flex-wrap:nowrap;gap:16px}.plant{font-size:20px;letter-spacing:.05em;line-height:1.15}.plant small{font-size:16px;letter-spacing:.02em}.annbar{margin:0;flex:1;min-width:0}.annbar .say{display:flex;flex-direction:column;min-width:0}.nixie{font-size:27px;padding:5px 14px}.nixie small{font-size:15px}.tbtn{font-size:18px;padding:11px 18px}
+ .win{font:700 15px/1.05 "IBM Plex Sans Condensed",sans-serif;min-height:40px;color:#55605a;letter-spacing:.01em}
+ .annbar .count{font-size:18px}.printer{font-size:16px;color:#c2d0c8;margin:0;white-space:nowrap}#callEng{white-space:nowrap}.ack{font-size:18px;padding:10px 24px}
+ .main{grid-template-columns:minmax(300px,22vw) minmax(0,1fr) minmax(330px,24vw);gap:12px}
+ .board{padding:10px}.board h3{font-size:16px;padding:3px 10px;margin-bottom:8px}.gauges{grid-template-columns:repeat(2,minmax(0,1fr))}.gauge svg{max-height:12vh}
+ .gauge{padding:7px 7px 8px}.gauge .nm{font-size:16px;letter-spacing:-.01em;white-space:nowrap}.digital{font-size:clamp(18px,1.3vw,24px);white-space:nowrap;letter-spacing:-.03em}.vbar{height:calc(12vh - 10px);width:44px}.vbar span{font-size:15px;right:-40px}
+ .mimic{padding:4px}.mt{font-size:14px}
+ .grp{padding:6px 10px}.grp .gt{font-size:16.5px;letter-spacing:.03em}.lamps{gap:5px 16px;margin:5px 0}.lamp{flex-direction:row;font-size:16px;gap:7px;min-width:0;white-space:nowrap}.lamp i{width:21px;height:21px;flex:none}
+ .tagged::after{content:"OUT OF SERVICE";top:-3px;bottom:-3px;left:-5px;right:-7px;height:auto;font-size:15px;letter-spacing:-.02em;padding:0;transform:rotate(-3deg)}
+ .sw button{font-size:17px;padding:6px}.sval{font-size:19px}.scram{width:auto;height:46px;border-radius:10px;padding:0 20px;font-size:17px;white-space:nowrap}
+ .ctl{gap:6px}#dSG{font-size:16px;letter-spacing:-.05em}.printer{letter-spacing:-.04em}.annbar{gap:12px}#app .ack{padding:10px 18px}.ctl h3{margin-bottom:2px!important}
+ .log{font-size:17px;height:70px;line-height:1.4}
+ .dx{margin:0;padding:8px 14px}.dxh{font-size:17px;letter-spacing:.06em;margin:0}.dxh span{font-size:17px}.dxr{gap:6px;margin:3px 0 5px}.dxr small,.prompt .why small{font-size:17px;color:#d3dcd6}.chip{font-size:16px;padding:5px 12px;border-radius:18px}
+ .prompt{padding:18px 22px;gap:12px}.prompt .who{font-size:17px}.prompt .say{font-size:22px}.prompt .row button{font-size:20px;padding:14px}.prompt .why{gap:8px}
+ .hint{font-size:20px;padding:14px 18px}.hint b{font-size:16px}
+ .card{max-width:900px;padding:42px 48px}.card h1{font-size:60px;line-height:1.02}.card .k{font-size:17px}.card p,.card li{font-size:21px}.go{font-size:20px}.card .small{font-size:18px;color:#c3cfc8;line-height:1.5}
+ #endcard,#aboutcard{max-width:1100px}.deb{font-size:18px}.deb td,.deb th{padding:9px 14px 9px 0}.deb th{font-size:16px}#endcard h3,#aboutcard h3{font-size:22px;margin-top:22px}
+ #tourTip{width:400px;font-size:22px;padding:16px 18px}#tourTip .act,#tourTip .dots{font-size:17px}#tourTip button{font-size:18px}
+}
+@media (min-width:1101px) and (max-height:820px),(min-width:1101px) and (max-width:1450px){#app{zoom:.84;height:calc(100vh/.84)}.gauge .nm{font-size:15px;letter-spacing:-.03em}.gauge{padding:7px 4px}#dSG{font-size:15px;letter-spacing:-.07em}.mimic svg{min-height:0}}
+@media (min-width:1101px) and (max-width:1590px){.printer{display:none}}
+@media (min-width:1800px) and (min-height:1000px){#app{zoom:1.17;height:calc(100vh/1.17)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="app">
   <div class="top">
-    <div class="plant">Three Mile Island · Unit 2 · Control Room<small>Middletown, Pennsylvania · 28 March 1979</small></div>
+    <div class="plant">Three Mile Island · Unit 2<small>Control room · 28 March 1979</small></div>
     <div class="narrow">This simulation works best on a laptop or larger screen.</div>
     <div class="clock">
       <div class="nixie"><small>STATION TIME</small><span id="clock">04:00:37</span></div>
@@ -212,8 +240,8 @@ button{font-family:inherit;cursor:pointer}
   <div class="annun" id="annun" data-tab="alarms"></div>
   <div class="annbar">
     <button class="ack" id="ack">ACKNOWLEDGE</button>
-    <span class="count" id="acount"></span>
-    <span class="printer" id="printer">Alarm printer: current</span>
+    <span class="say"><span class="count" id="acount"></span>
+    <span class="printer" id="printer">Alarm printer: current</span></span>
     <button class="tbtn" id="callEng" style="margin-left:auto">Call the engineer</button>
   </div>
 
@@ -293,6 +321,8 @@ button{font-family:inherit;cursor:pointer}
 const $=id=>document.getElementById(id);
 const NS="http://www.w3.org/2000/svg";
 const el=(t,a={},p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+/* on a large screen the alarm bar shares the top row, which leaves more room for the plant */
+{const bar=document.querySelector(".annbar"),top=document.querySelector(".top"),ann=$("annun"),mq=matchMedia("(min-width:1101px)"),put=()=>{mq.matches?top.insertBefore(bar,top.querySelector(".clock")):ann.after(bar)};put();mq.addEventListener("change",put)}
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const lerp=(a,b,k)=>a+(b-a)*k;
 
@@ -352,7 +382,7 @@ function dial(svg,min,max,redFrom,label){
   const arc=(v0,v1,col,w)=>{const p0=ang(v0),p1=ang(v1);el("path",{d:`M${cx+R*Math.cos(p0)} ${cy+R*Math.sin(p0)} A${R} ${R} 0 ${p1-p0>Math.PI?1:0} 1 ${cx+R*Math.cos(p1)} ${cy+R*Math.sin(p1)}`,stroke:col,"stroke-width":w,fill:"none"},g)};
   arc(min,max,"#2a2f2c",3);if(redFrom!=null)arc(redFrom,max,"#d8322a",6);
   for(let i=0;i<=5;i++){const v=min+(max-min)*i/5,p=ang(v);el("line",{x1:cx+(R-6)*Math.cos(p),y1:cy+(R-6)*Math.sin(p),x2:cx+R*Math.cos(p),y2:cy+R*Math.sin(p),stroke:"#111","stroke-width":1.5},g);
-    const t=el("text",{x:cx+(R-15)*Math.cos(p),y:cy+(R-15)*Math.sin(p)+3,"text-anchor":"middle","font-size":7,"font-family":"IBM Plex Mono",fill:"#111"},g);t.textContent=Math.round(v)}
+    const t=el("text",{x:cx+(R-15)*Math.cos(p),y:cy+(R-15)*Math.sin(p)+3,"text-anchor":"middle","font-size":10,"font-weight":600,"font-family":"IBM Plex Sans Condensed",fill:"#111"},g);t.textContent=i%2?"":Math.round(v)}
   const n=el("line",{x1:cx,y1:cy,x2:cx,y2:cy-R+4,stroke:"#c0271f","stroke-width":2.5,"stroke-linecap":"round"},g);
   el("circle",{cx,cy,r:4,fill:"#111"},g);
   return v=>{n.setAttribute("transform",`rotate(${(ang(v)*180/Math.PI)+90} ${cx} ${cy})`)};
@@ -379,15 +409,15 @@ const fEfw=el("path",{d:"M540 130 H390 M540 330 H390",class:"flow"},M);
 el("rect",{x:60,y:130,width:90,height:180,rx:40,class:"vessel"},M);
 const core=el("rect",{x:80,y:200,width:50,height:80,fill:"#c96b2c",rx:4},M);
 const coreGlow=el("rect",{x:80,y:200,width:50,height:80,fill:"#ff3b2f",rx:4,opacity:0},M);
-mt(98,325,"REACTOR");mt(98,338,"no water-level gauge","start",9);
+mt(98,326,"REACTOR");mt(98,342,"no level gauge","start",9);
 // pressurizer
 el("rect",{x:180,y:40,width:40,height:80,rx:16,class:"vessel"},M);
 const pzrFill=el("rect",{x:183,y:60,width:34,height:57,fill:"#2a7bb8",rx:12},M);
-mt(200,136,"PRESSURIZER","middle",9);
+mt(200,138,"PRESSURIZER","middle",9);
 // block valve & PORV (clickable block)
 const bv=el("g",{class:"clickable",transform:"translate(255,18)"},M);
 const bvBody=el("path",{d:"M-12 -9 L12 9 L12 -9 L-12 9 Z",fill:"#39e46f",class:"vbody"},bv);
-mt(255,40,"BLOCK","middle",9);mt(255,51,"VALVE","middle",9);
+mt(255,42,"BLOCK","middle",9);mt(255,56,"VALVE","middle",9);
 bv.addEventListener("click",()=>setBlock(S.block==="open"?"closed":"open"));
 const pv=el("g",{transform:"translate(310,18)"},M);
 const pvBody=el("path",{d:"M-12 -9 L12 9 L12 -9 L-12 9 Z",fill:"#39e46f",class:"vbody"},pv);
@@ -405,14 +435,14 @@ const efv=el("g",{class:"clickable"},M);
 const e1=el("path",{d:"M458 121 L482 139 L482 121 L458 139 Z",fill:"#39e46f",class:"vbody"},efv);
 const e2=el("path",{d:"M458 321 L482 339 L482 321 L458 339 Z",fill:"#39e46f",class:"vbody"},efv);
 mt(470,154,"EF-V12A","middle",9);mt(470,354,"EF-V12B","middle",9);
-mt(575,106,"EMERG.","middle",9);mt(575,118,"FEEDWATER","middle",9);
+mt(575,102,"EMERG.","middle",9);mt(575,118,"FEEDWATER","middle",9);
 efv.addEventListener("click",()=>openEFW());
 // RCPs
 const rcpIcons=[[260,190],[260,300],[330,250],[180,250]].map(([x,y],i)=>{const g=el("g",{class:"clickable",transform:`translate(${x},${y})`},M);const c=el("circle",{r:11,fill:"#39e46f",class:"vbody"},g);const t=el("text",{y:3.5,"text-anchor":"middle","font-size":8,"font-family":"IBM Plex Mono",fill:"#111"},g);t.textContent="P";g.addEventListener("click",()=>{S.rcp[i]=!S.rcp[i];input();logm("op",`RCP ${["1A","1B","2A","2B"][i]} ${S.rcp[i]?"started":"tripped"}.`);render()});return c});
 // HPI label
 mt(20,380,"HIGH PRESSURE INJECTION");
 const hpiT=mt(20,395,"0%");
-mt(608,232,"RED = open / running","end",10);mt(608,246,"GREEN = shut / off","end",10);mt(608,262,"click valves and pumps","end",9);
+mt(608,232,"RED = open / running","end",10);mt(608,249,"GREEN = shut / off","end",10);mt(608,266,"click valves and pumps","end",9);
 
 /* ---------- controls ---------- */
 const rcpL=$("rcps");["1A","1B","2A","2B"].forEach((n,i)=>{const d=document.createElement("div");d.className="lamp r";d.id="lR"+i;d.innerHTML=`<i></i>${n}`;d.style.cursor="pointer";d.onclick=()=>{S.rcp[i]=!S.rcp[i];input();logm("op",`RCP ${n} ${S.rcp[i]?"started":"tripped"}.`);render()};rcpL.appendChild(d)});
@@ -770,12 +800,17 @@ function debrief(){
   const REAL={hpi:["cut","cut injection back, going by pressurizer level"],rcp:["trip","shut the coolant pumps off"]},NAME={hpi:"Cut high pressure injection?",rcp:"Trip the coolant pumps?"},CH={cut:"Cut it",keep:"Kept it running",trip:"Tripped them"};
   const ordRows=S.orders.map(o=>`<tr><td>${tm(o.t)}</td><td>${NAME[o.id]}</td><td>${CH[o.choice]||o.choice}, going by ${lab(BY,o.by).toLowerCase()}</td><td>The 1979 crew ${REAL[o.id][1]}.</td></tr>`).join("");
   const actRows=S.acts.slice(0,14).map(a=>`<tr><td>${tm(a.t)}</td><td>${a.msg}</td><td>${a.P} psig, pressurizer ${a.L} in, core ${a.T>700?"off scale":a.T+" °F"}</td></tr>`).join("");
-  const txt=["Three Mile Island 1979: reasoning summary",...S.dx.filter(d=>!d.kept).map(d=>`${tm(d.t)} diagnosis: ${lab(WH,d.where)}, going by ${lab(BY,d.by)}`),...S.orders.map(o=>`${tm(o.t)} ${NAME[o.id]} ${CH[o.choice]||o.choice}, going by ${lab(BY,o.by)}`),...S.acts.map(a=>`${tm(a.t)} ${a.msg}`),`Calls to the engineer: ${S.hints}`,EF.text()].join("\n");
-  return EF.html()+`<h3>Your diagnosis, as it changed</h3>
+  const d1=S.dx.find(d=>!d.kept&&d.where!=="porv"),o1=S.orders.find(o=>o.choice===REAL[o.id][0])||S.orders[0];
+  const ask3=[d1?`At ${tm(d1.t)} you said "${lab(WH,d1.where)}", going by ${lab(BY,d1.by).toLowerCase()}. The board read ${d1.P} psig, pressurizer ${d1.L} in, tailpipe ${d1.TP} °F. Which of those three numbers fits your answer least?`:firstLeak?`You placed the leak at ${tm(firstLeak.t)}, going by ${lab(BY,firstLeak.by).toLowerCase()}. What would have made you doubt it?`:"Which reading on the board did you trust most, and what was it actually measuring?",
+    o1?`The supervisor asked: ${NAME[o1.id]} You answered: ${(CH[o1.choice]||o1.choice).toLowerCase()}, going by ${lab(BY,o1.by).toLowerCase()}. Make the best case for the other answer.`:"The pressurizer level was rising while pressure fell. How can both be true?",
+    "You can add one instrument to this control room before the next shift. Which one, and which mistake would it have prevented?"];
+  const txt=["Three Mile Island 1979: reasoning summary",...S.dx.filter(d=>!d.kept).map(d=>`${tm(d.t)} diagnosis: ${lab(WH,d.where)}, going by ${lab(BY,d.by)}`),...S.orders.map(o=>`${tm(o.t)} ${NAME[o.id]} ${CH[o.choice]||o.choice}, going by ${lab(BY,o.by)}`),...S.acts.map(a=>`${tm(a.t)} ${a.msg}`),`Calls to the engineer: ${S.hints}`,EF.text(),"Three questions to ask in person",...ask3.map((q,i)=>`${i+1}. ${q}`)].join("\n");
+  return `<div class="fu"><h3>Three questions to ask in person</h3><p class="small">Written from your own run. About two minutes. The page does not grade them.</p><ol>${ask3.map(q=>`<li>${q}</li>`).join("")}</ol></div><h3>Your diagnosis, as it changed</h3>
   ${dxRows?`<table class="deb"><tr><th>When</th><th>Where the coolant was</th><th>Going by</th><th>Readings then</th></tr>${dxRows}</table>`:`<p class="small">You recorded no diagnosis.</p>`}
   <p class="small">${firstLeak?`You first said the coolant was leaving through the relief line at ${tm(firstLeak.t)}.`:"You never said the coolant was leaving through the relief line."} ${shut?`You closed the block valve at ${tm(shut.t)}.`:"You did not close the block valve."} The 1979 crew closed it at 2 hours 22 minutes. You called the engineer ${S.hints} time${S.hints===1?"":"s"}.</p>
   ${ordRows?`<h3>The supervisor's orders</h3><table class="deb"><tr><th>When</th><th>Order</th><th>You</th><th>The record</th></tr>${ordRows}</table>`:""}
   ${actRows?`<h3>What you did, and what the board showed</h3><table class="deb"><tr><th>When</th><th>Action</th><th>Readings then</th></tr>${actRows}</table>`:""}
+  ${EF.html()}
   <h3>The record</h3><p class="small">The relief valve stuck open. Its lamp showed only that a close signal had been sent. The Kemeny Commission found that operators relied on the lamp, did not heed other indications, and that the loss of coolant continued for over two hours. It tied the core damage to the throttling of high pressure injection.</p>
   <h3>Take it elsewhere</h3><p class="small">Name one indicator in your own field that reports the command and not the result.</p>
   ${SOURCES}<button class="go ghost" id="copyBtn">Copy my reasoning summary</button><textarea id="copyTxt" style="position:absolute;left:-9999px">${txt}</textarea>`;
